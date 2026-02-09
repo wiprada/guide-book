@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Tempat Baru - Bali Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="col-md-6 offset-md-3">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h3 class="mb-4 text-center fw-bold">Tambah Rekomendasi 🌴</h3>
+                    
+                    <form method="POST">
+                        
+                        <div class="mb-3">
+                            <label class="fw-bold">Nama Tempat</label>
+                            <input type="text" name="nama" class="form-control" placeholder="Misal: Pantai Melasti" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-bold">Kategori</label>
+                            <select name="kategori" class="form-select">
+                                <option value="Pantai">Pantai</option>
+                                <option value="Gunung">Gunung</option>
+                                <option value="Restoran">Restoran</option>
+                                <option value="Pura">Pura</option>
+                                <option value="Hotel">Hotel</option>
+                                <option value="Hidden Gem">Hidden Gem</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-bold">Catatan Redaksi</label>
+                            <textarea name="catatan_redaksi" class="form-control" rows="4" 
+                                placeholder="Review jujur lo disini. Misal: 'Akses jalannya curam tapi pemandangannya worth it banget!'" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="fw-bold">Kode Embed Google Maps</label>
+                            <div class="alert alert-info py-2 small">
+                                <i class="bi bi-info-circle"></i> Buka Google Maps > Share > <strong>Embed a map</strong> > Copy HTML
+                            </div>
+                            <input type="text" name="map_html" class="form-control" 
+                                placeholder='Paste kode <iframe src="..."> disini' required>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill">Simpan Data</button>
+                            <a href="/" class="btn btn-outline-secondary rounded-pill">Batal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

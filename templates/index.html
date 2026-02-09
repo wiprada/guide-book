@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bali Guide - Jelajah Pulau Dewata</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .card {
+            transition: transform 0.2s;
+            border: none;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        /* Kotak khusus untuk Catatan Redaksi */
+        .catatan-box {
+            background-color: #eef2ff;
+            border-left: 4px solid #0d6efd;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-primary mb-4 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Bali Guide 🌴</a>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4 mt-5">
+            <div>
+                <h1 class="fw-bold mb-0">Rekomendasi Wisata</h1>
+                <p class="text-muted">Kurasi tempat terbaik pilihan editor.</p>
+            </div>
+            <a href="/tambah" class="btn btn-success rounded-pill px-4 shadow-sm">
+                <i class="bi bi-plus-lg"></i> Tambah Baru
+            </a>
+        </div>
+
+        <div class="mb-5 d-flex gap-2 overflow-auto pb-2">
+            <a href="/" class="btn btn-dark rounded-pill px-4">Semua</a>
+            <a href="/kategori/Pantai" class="btn btn-outline-dark rounded-pill px-4">Pantai</a>
+            <a href="/kategori/Gunung" class="btn btn-outline-dark rounded-pill px-4">Gunung</a>
+            <a href="/kategori/Restoran" class="btn btn-outline-dark rounded-pill px-4">Restoran</a>
+            <a href="/kategori/Hotel" class="btn btn-outline-dark rounded-pill px-4">Hotel</a>
+            <a href="/kategori/Hidden Gem" class="btn btn-outline-dark rounded-pill px-4">Hidden Gem</a>
+        </div>
+
+        <div class="row g-4">
+            {% for place in places %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm rounded-4">
+                    <div class="card-body p-4 d-flex flex-column">
+                        
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h4 class="card-title fw-bold mb-0">{{ place.nama }}</h4>
+                            <span class="badge bg-secondary rounded-pill">{{ place.kategori }}</span>
+                        </div>
+                        
+                        <div class="catatan-box mb-4 flex-grow-1">
+                            <small class="text-muted fw-bold mb-1 d-block">Kata Redaksi:</small>
+                            <p class="card-text fst-italic text-dark small mb-0">
+                                "{{ place.catatan_redaksi }}"
+                            </p>
+                        </div>
+                        
+                        <a href="/detail/{{ place.id }}" class="btn btn-outline-primary w-100 rounded-pill">
+                            Lihat Peta & Review <i class="bi bi-arrow-right-short"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5">
+                <div class="alert alert-warning">
+                    Belum ada data tempat nih. Klik tombol <strong>+ Tambah Baru</strong> di atas!
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
